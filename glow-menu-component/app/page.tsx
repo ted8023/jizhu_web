@@ -1,0 +1,6 @@
+import { InteriorStudio } from "@/components/interior-studio"
+
+export default function Page() {
+  return <InteriorStudio />
+}
+

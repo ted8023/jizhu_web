@@ -1,0 +1,10 @@
+{
+  "name": "jizhu-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "即筑房产 3D 户型建模展示与线索收集站",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}
