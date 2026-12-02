@@ -7,7 +7,7 @@ const root = __dirname;
 const port = Number(process.env.PORT || 4173);
 const leadDir = path.join(root, 'data', 'leads');
 fs.mkdirSync(leadDir, { recursive: true });
-const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.glb': 'model/gltf-binary', '.json': 'application/json; charset=utf-8' };
+const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.glb': 'model/gltf-binary', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
 
 function send(res, status, body, headers = {}) {
   res.writeHead(status, { 'Cache-Control': 'no-store', ...headers });
@@ -43,8 +43,9 @@ function parseMultipart(req, callback) {
       if (disposition) {
         const name = disposition[1];
         const content = buffer.subarray(bodyStart, bodyEnd);
-        if (disposition[2]) file = { name: disposition[2], content };
-        else fields[name] = content.toString().trim();
+        if (disposition[2] !== undefined) {
+          if (name === 'planFile' && disposition[2]) file = { name: disposition[2], content };
+        } else fields[name] = content.toString().trim();
       }
       cursor = bodyStart + Math.max(0, bodyEnd - bodyStart);
     }
@@ -65,6 +66,7 @@ const server = http.createServer((req, res) => {
     });
   }
   const requested = req.url === '/' ? '/index.html' : req.url.split('?')[0];
+  if (!/^\/(?:index\.html|app\.js|viewer\.js|styles\.css|public\/(?:assets|vendor)\/[\w./-]+)$/.test(requested) || requested.split('/').includes('..')) return send(res, 404, 'Not found');
   const file = path.resolve(root, `.${requested}`);
   const relative = path.relative(root, file);
   if (relative.startsWith('..') || path.isAbsolute(relative) || relative.startsWith(`data${path.sep}`) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return send(res, 404, 'Not found');

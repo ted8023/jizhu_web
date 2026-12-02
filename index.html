@@ -1,121 +1,269 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-type="service" data-radius="soft" data-buttons="solid">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111315">
+  <meta name="theme-color" content="#f5f5f0">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="other">
   <meta name="description" content="即筑面向房地产开发商与营销代理，提供 AI 建模、可交互 3D 户型模型与配套展示品。">
-  <title>即筑 | 户型图进来，可交互 3D 模型出去</title>
+  <meta property="og:title" content="即筑 · 房产 3D 户型建模">
+  <meta property="og:description" content="上传户型图即可生成 3D 房屋模型，最快 24 小时交付。">
+  <meta property="og:image" content="public/assets/model-poster.webp">
+  <meta property="og:type" content="website">
+  <title>即筑 · 房产 3D 户型建模</title>
+  <script>document.documentElement.classList.add('m-enter', 'mo-js');setTimeout(() => document.documentElement.classList.add('m-enter-done', 'mo-safe'), 700)</script>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="enhancements.css">
-  <link rel="stylesheet" href="compare.css">
-  <link rel="stylesheet" href="poster.css">
+  <link rel="stylesheet" href="public/assets/motion.css">
+  <link rel="modulepreload" href="public/assets/moments/moments.js">
+  <link rel="modulepreload" href="public/assets/moments/lib.js">
+  <link rel="modulepreload" href="public/assets/moments/word-highlight/moment.js">
 </head>
 <body>
-  <nav class="topnav" aria-label="主导航">
-    <div class="container nav-inner">
-      <a class="brand" href="#top" aria-label="返回首页"><span class="brand-mark" aria-hidden="true"></span><span>即筑</span></a>
-      <div class="nav-links">
-        <a href="#case">案例</a><a href="#pricing">价格</a><a href="#process">流程</a>
-        <a class="nav-action" href="#order">免费评估</a>
-      </div>
+  <a class="skip-link" href="#top">跳到正文</a>
+  <header class="topnav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="即筑首页"><span class="brand-mark" aria-hidden="true"></span>即筑</a>
+      <nav id="nav-links" class="nav-links" aria-label="主导航">
+        <a href="#case">真实案例</a><a href="#pricing">服务与价格</a><a href="#process">合作流程</a>
+      </nav>
+      <a class="btn btn--primary nav-action" href="#order">免费评估 <span aria-hidden="true">↗</span></a>
+      <button class="tool menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>菜单</button>
     </div>
-  </nav>
+  </header>
 
-  <main id="top">
-    <header class="hero section-pad">
-      <div class="container">
+  <main id="top" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title" data-enter>
+      <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><strong>即筑</strong> AI 建模 · 专为房产开发商与营销代理打造的 3D 户型资产引擎</p>
-          <h1>户型图秒变<span>可交互 3D</span>，<br>让客户在线看房成交</h1>
-          <p class="hero-sub">上传户型图即可生成 3D 房屋模型，最快 24 小时交付；标准档起配效果图与漫游视频，适配售楼处大屏、小程序与线上获客，成本远低于传统外包。</p>
-          <div class="hero-stats">
-            <div><b>最快 <em>24</em> 小时</b><small>高级档加急交付（标准档 48 小时）</small></div>
-            <div><b>¥<em>3,000</em> / 户型起</b><small>按套明码标价，多户型支持批量确认</small></div>
-            <div><b>可交互 <em>3D</em> 视角</b><small>支持拖动旋转看房，免装插件一键分享</small></div>
+          <p class="eyebrow">即筑 AI 建模 · 专为房产开发商与营销代理打造的 3D 户型资产引擎</p>
+          <h1 id="hero-title">户型图秒变可交互 3D，<br>让客户在线看房成交</h1>
+          <div class="hero-details">
+            <p>上传户型图即可生成 3D 房屋模型，最快 24 小时交付；标准档起配效果图与漫游视频，适配售楼处大屏、小程序与线上获客，成本远低于传统外包。</p>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="#order">免费评估并下单 <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--secondary" href="#pricing">对比套餐方案</a>
+            </div>
+            <small>先发户型图核对需求与报价，确认后再启动建模</small>
           </div>
-          <div class="hero-actions"><a class="button accent" href="#order">免费评估并下单</a><a class="button outline" href="#pricing">对比套餐方案</a></div>
-          <p class="action-note">先发户型图核对需求与报价，确认后再启动建模</p>
         </div>
-      </div>
-      <div class="container viewer-wrap">
-        <div class="viewer" data-viewer aria-label="3D 交互模型预览，可拖动旋转和缩放">
-          <div class="viewer-poster" data-poster>
-            <div class="poster-grid"></div><img class="poster-render" src="./public/assets/model-poster.png" alt="案例 01 三室两卫 3D 模型预览"><div class="poster-plan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="poster-copy"><span>案例 01 · 三室两卫</span><b>约 108㎡</b><small>真实交付模型预览</small></div>
+        <div class="viewer" id="viewer" data-view="model" data-status="idle" role="region" aria-label="3D 交互模型预览">
+          <div class="viewer-top">
+            <div><strong>3D 交互模型预览</strong><span>示例演示（可接入项目实模）</span></div>
+            <div class="segmented" role="group" aria-label="查看模式">
+              <button type="button" data-view-mode="model" aria-pressed="true">3D 模型</button>
+              <button type="button" data-view-mode="plan" aria-pressed="false">户型图</button>
+              <button type="button" data-view-mode="compare" aria-pressed="false">对比</button>
+            </div>
           </div>
-          <div class="viewer-canvas" data-canvas></div>
-          <div class="viewer-plan-layer" data-plan-layer><div class="plan-glow"></div><svg viewBox="0 0 260 190" preserveAspectRatio="xMidYMid meet"><g class="plan-lines"><rect x="6" y="6" width="248" height="178"/><rect x="6" y="6" width="110" height="86"/><rect x="116" y="6" width="72" height="86"/><rect x="188" y="6" width="66" height="52"/><rect x="188" y="58" width="66" height="34"/><rect x="6" y="92" width="82" height="62"/><rect x="88" y="92" width="84" height="62"/><rect x="172" y="92" width="82" height="62"/><rect x="88" y="154" width="84" height="30"/></g><g class="plan-labels"><text x="61" y="52">客厅</text><text x="152" y="52">主卧</text><text x="221" y="34">主卫</text><text x="221" y="78">厨房</text><text x="47" y="126">次卧</text><text x="130" y="126">次卧</text><text x="213" y="126">公卫</text><text x="130" y="172">南平台</text></g></svg><span>INPUT · 户型图</span><button class="compare-divider" type="button" data-compare-divider aria-label="拖动户型图与 3D 模型的对比位置"><i>⇆</i></button></div>
-          <div class="viewer-loading" data-loading><span class="spinner"></span><span>真实模型加载中… <b data-progress>0%</b></span><div class="progress"><i data-progress-bar></i></div></div>
-          <div class="viewer-error" data-error hidden><b>模型暂时无法加载</b><span>请检查网络或浏览器 WebGL 状态，刷新页面即可重试。</span></div>
-          <div class="viewer-toolbar"><strong>3D 交互模型预览</strong><span>示例演示（可接入项目实模）</span></div>
-          <div class="viewer-mode" role="group" aria-label="查看模式"><button type="button" class="is-active" data-view-mode="model" aria-pressed="true">3D 模型</button><button type="button" data-view-mode="plan" aria-pressed="false">户型图</button><button type="button" data-view-mode="compare" aria-pressed="false">对比</button></div>
-          <div class="viewer-controls"><button type="button" data-light aria-pressed="true" title="切换灯光">☼ <span>展示灯光</span></button><button type="button" data-autoplay aria-pressed="false" title="自动演示">▷ <span>自动演示</span></button><button type="button" data-doors aria-pressed="false" title="门窗动画">门窗 <span>互动</span></button><button type="button" data-reset title="复位视角">↻ <span>复位视角</span></button><button type="button" data-fullscreen title="全屏看房">⛶ <span>全屏看房</span></button></div>
-          <div class="viewer-hint">↔ 拖动旋转视角，查看空间结构</div>
+          <div class="viewer-stage" data-enter-media>
+            <img class="viewer-poster" src="public/assets/model-poster.webp" width="1024" height="840" alt="案例 01 的 3D 户型模型" fetchpriority="high">
+            <div class="viewer-canvas" data-canvas></div>
+            <div class="intro-plan" aria-hidden="true"><img src="public/assets/case-plan.svg" width="560" height="620" alt=""></div>
+            <div class="viewer-plan">
+              <img src="public/assets/case-plan.svg" width="560" height="620" alt="根据案例模型生成的户型示意图">
+            </div>
+            <div class="compare-divider" data-compare hidden>
+              <span aria-hidden="true">↔</span>
+              <input type="range" min="0" max="100" value="50" aria-label="户型图与 3D 模型对比位置">
+            </div>
+            <div class="viewer-loading" data-loading hidden role="status">正在加载模型 <span data-progress></span></div>
+            <div class="viewer-error" data-error hidden><span data-error-text>暂时无法加载 3D 模型</span><button class="tool" data-retry type="button">重试</button></div>
+          </div>
+          <div class="viewer-bottom">
+            <p class="viewer-hint" data-viewer-hint role="status">↔ 拖动旋转视角，查看空间结构</p>
+            <div class="viewer-tools" role="group" aria-label="模型工具">
+              <button class="tool" type="button" data-scene-tool="top" aria-label="俯视视角" title="俯视视角" aria-pressed="false" disabled><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-move-up" aria-hidden="true"><path d="M8 6L12 2L16 6"></path><path d="M12 2V22"></path></svg></button>
+              <button class="tool" type="button" data-scene-tool="light" aria-label="展示灯光" title="展示灯光" aria-pressed="true" disabled><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button>
+              <button class="tool" type="button" data-scene-tool="rotate" aria-label="自动演示" title="自动演示" aria-pressed="false" disabled><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg></button>
+              <button class="tool" type="button" data-scene-tool="doors" aria-label="门窗开合" title="门窗开合" aria-pressed="false" disabled><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-door-open" aria-hidden="true"><path d="M13 4h3a2 2 0 0 1 2 2v14"></path><path d="M2 20h3"></path><path d="M13 20h9"></path><path d="M10 12v.01"></path><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"></path></svg></button>
+              <button class="tool" type="button" data-scene-tool="intro" aria-label="重播建模动画" title="重播建模动画" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 14 1.1 2.9L23 18l-2.9 1.1L19 22l-1.1-2.9L15 18l2.9-1.1L19 14Z"/></svg></button>
+              <button class="tool" type="button" data-scene-tool="reset" aria-label="复位视角" title="复位视角" disabled><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg></button>
+              <button class="tool" type="button" data-fullscreen aria-label="全屏看房" title="全屏看房" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M21 8V5a2 2 0 0 0-2-2h-3"></path><path d="M3 16v3a2 2 0 0 0 2 2h3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path></svg></button>
+            </div>
+          </div>
         </div>
-        <div class="viewer-foot"><span><b>交互体验</b>鼠标拖拽或触屏滑动即可自由旋转</span><span><b>商用交付</b>标准档起附带可一键分享的在线看房链接</span><span><b>资产归属</b>交付 GLB 交互模型 + 可二次编辑源文件</span></div>
-      </div>
-    </header>
-
-    <div class="ticker" aria-hidden="true">户型图 <i>→</i> 3D 模型 <i>→</i> 效果图 <i>→</i> 漫游视频 <i>→</i> 在线看房 <i>◆</i>　户型图 <i>→</i> 3D 模型 <i>→</i> 效果图 <i>→</i> 漫游视频 <i>→</i> 在线看房 <i>◆</i></div>
-
-    <section class="section-pad" id="case">
-      <div class="container">
-        <div class="section-heading"><p class="section-index">01 / CASE</p><h2>真实案例：一张户型图，做成一套能带货的 3D 样板</h2><p>从原始户型图识别、空间建模、软装洁具摆放，到逐间面积校核，还原真实可看的空间尺度。</p></div>
-        <article class="case-card">
-          <div class="tag-row"><span class="tag hot">案例 01</span><span class="tag">三室两卫</span><span class="tag">建面约 108㎡</span><span class="tag">南北双平台</span><span class="tag">28 件家具洁具</span></div>
-          <h3>主力刚改三室两卫 · 约 108㎡</h3>
-          <p class="case-intro">完整还原客厅、主卧、双次卧、厨房、双卫及 8 扇门窗位置，保留南北双平台（剔除公共楼梯与电梯井）。建模后逐间校核面积并配置 28 件家具洁具，交付即可旋转审阅。</p>
-          <div class="case-flow">
-            <div class="flow-step"><span class="step-label">STEP 1</span><div class="floorplan"><svg viewBox="0 0 260 190" role="img" aria-label="三室两卫户型图示意"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="248" height="178"/><rect x="6" y="6" width="110" height="86"/><rect x="116" y="6" width="72" height="86"/><rect x="188" y="6" width="66" height="52"/><rect x="188" y="58" width="66" height="34"/><rect x="6" y="92" width="82" height="62"/><rect x="88" y="92" width="84" height="62"/><rect x="172" y="92" width="82" height="62"/><rect x="88" y="154" width="84" height="30"/></g><g font-size="11" fill="currentColor" text-anchor="middle"><text x="61" y="54">客厅</text><text x="152" y="54">主卧</text><text x="221" y="36">主卫</text><text x="221" y="79">厨房</text><text x="47" y="127">次卧</text><text x="130" y="127">次卧</text><text x="213" y="127">公卫</text><text x="130" y="173">南平台</text></g></svg></div><h4>户型图</h4><p>解析原始户型图纸（CAD/图片/PDF 均可），精准提取墙体、门窗、阳台与尺寸信息。</p></div>
-            <div class="flow-arrow" aria-hidden="true">→</div>
-            <div class="flow-step"><span class="step-label">STEP 2</span><div class="mini-viewer" data-viewer-mini><div class="mini-poster"></div><div class="mini-canvas" data-canvas></div><span>拖动旋转 · 缩放查看</span></div><h4>3D 模型</h4><p>快速生成结构与家具洁具模型，支持多角度旋转检查动线与空间感。</p></div>
-            <div class="flow-arrow" aria-hidden="true">→</div>
-            <div class="flow-step"><span class="step-label">STEP 3</span><div class="render-placeholder"><b>标准档起交付</b><span>6 张高清效果图<br>+ 约 60 秒漫游视频</span></div><h4>效果图与漫游</h4><p>标准档起输出多角度效果图与约 60 秒漫游视频，直接用于案场展示、朋友圈与短视频获客。</p></div>
-          </div>
-          <div class="case-points"><div><b>28<span>件</span></b><small>家具洁具完整摆放，拒绝空壳白模</small></div><div><b>南北<span>双平台</span></b><small>南、北平台按图保留，细节不漏项</small></div><div><b>逐间<span>校核</span></b><small>每间面积核对后交付，附面积校核清单</small></div></div>
-        </article>
       </div>
     </section>
 
-    <section class="section-pad pricing-section" id="pricing">
-      <div class="container">
-        <div class="section-heading"><p class="section-index">02 / PRICING</p><h2>服务与价格</h2><p>按单户型透明报价，多户型可合并核算。先传图确认需求与总价，确认后再排产制作。</p></div>
-        <div class="quantity"><b>户型数量 / UNITS</b><button type="button" data-quantity-minus aria-label="减少一个户型">−</button><output data-quantity>1</output><button type="button" data-quantity-plus aria-label="增加一个户型">+</button><span>调整数量，实时核算各档参考总价（多户型可议价）</span></div>
+    <section class="case-section" id="case" aria-labelledby="case-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="case-title">真实案例：一张户型图，<br>做成一套能带货的 3D 样板</h2>
+          <p>从原始户型图识别、空间建模、软装洁具摆放，到逐间面积校核，还原真实可看的空间尺度。</p>
+        </div>
+        <div class="case-layout">
+          <div class="case-media">
+            <img src="public/assets/case-plan.svg" width="560" height="620" loading="lazy" alt="根据模型生成的三室两卫户型示意">
+            <a class="case-3d" href="#viewer" data-open-model aria-label="交互查看案例 01 的 3D 模型">
+              <img src="public/assets/model-poster.webp" width="1024" height="840" loading="lazy" alt="案例 01 三室两卫模型">
+              <span class="tool" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+            </a>
+          </div>
+          <article class="case-copy">
+            <p class="eyebrow">案例 01 · 三室两卫 · 建面约 108㎡ · 南北双平台 · 28 件家具洁具</p>
+            <h3>主力刚改三室两卫 · 约 108㎡</h3>
+            <p>完整还原客厅、主卧、双次卧、厨房、双卫及 8 扇门窗位置，保留南北双平台（剔除公共楼梯与电梯井）。建模后逐间校核面积并配置 28 件家具洁具，交付即可旋转审阅。</p>
+            <ol class="case-steps">
+              <li><h4>STEP 1 · 户型图</h4><p>解析原始户型图纸（CAD/图片/PDF 均可），精准提取墙体、门窗、阳台与尺寸信息。</p></li>
+              <li><h4>STEP 2 · 3D 模型</h4><p>快速生成结构与家具洁具模型，支持多角度旋转检查动线与空间感。</p></li>
+              <li><h4>STEP 3 · 效果图与漫游</h4><p>标准档起输出多角度效果图与约 60 秒漫游视频，直接用于案场展示、朋友圈与短视频获客。</p><small>案例效果图与漫游视频待补充</small></li>
+            </ol>
+          </article>
+        </div>
+        <dl class="fact-row case-facts">
+          <div><dt>28 件</dt><dd>家具洁具完整摆放，拒绝空壳白模</dd></div>
+          <div><dt>南北双平台</dt><dd>南、北平台按图保留，细节不漏项</dd></div>
+          <div><dt>逐间校核</dt><dd>每间面积核对后交付，附面积校核清单</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="benefits" aria-labelledby="benefits-title" data-moment="word-highlight">
+      <div class="wrap">
+        <h2 id="benefits-title" class="mo-wh__text">户型图进来，<strong>可交互 3D 模型</strong>出去。</h2>
+        <dl class="fact-row fact-large">
+          <div><dt>最快 24 小时</dt><dd>高级档加急交付（标准档 48 小时）</dd></div>
+          <div><dt>¥3,000 / 户型起</dt><dd>按套明码标价，多户型支持批量确认</dd></div>
+          <div><dt>可交互 3D 视角</dt><dd>支持拖动旋转看房，免装插件一键分享</dd></div>
+        </dl>
+        <dl class="fact-row">
+          <div><dt>交互体验</dt><dd>鼠标拖拽或触屏滑动即可自由旋转</dd></div>
+          <div><dt>商用交付</dt><dd>标准档起附带可一键分享的在线看房链接</dd></div>
+          <div><dt>资产归属</dt><dd>交付 GLB 交互模型 + 可二次编辑源文件</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="pricing-section" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="pricing-title">服务与价格</h2>
+          <p>按单户型透明报价，多户型可合并核算。先传图确认需求与总价，确认后再排产制作。</p>
+        </div>
+        <div class="quantity-row">
+          <label for="pricing-units">户型数量</label>
+          <div class="stepper">
+            <button type="button" data-unit-step="-1" aria-label="减少一个户型" disabled>−</button>
+            <input id="pricing-units" data-units type="number" inputmode="numeric" min="1" max="50" value="1">
+            <button type="button" data-unit-step="1" aria-label="增加一个户型">+</button>
+          </div>
+          <span>参考总价随数量更新</span>
+        </div>
         <div class="plans">
-          <article class="plan" data-plan="基础档"><h3>基础档</h3><strong class="price">¥3,000<small> / 户型</small></strong><p class="cycle">交付周期 <b>72 小时</b> · 含 <b>1 次</b>修改</p><ul><li>可编辑 3D 模型源文件</li><li>GLB 轻量化可交互模型</li><li>逐间面积校核表</li></ul><button class="button outline plan-button" type="button" data-package="基础档">选择基础档</button></article>
-          <article class="plan featured" data-plan="标准档"><span class="popular">主推</span><h3>标准档</h3><strong class="price">¥5,000<small> / 户型</small></strong><p class="cycle">交付周期 <b>48 小时</b> · 含 <b>2 次</b>修改</p><ul><li>包含基础档全部内容</li><li>高清效果图 6 张</li><li>室内漫游视频 1 条（约 60 秒）</li><li>可分享在线看房链接（适合置业顾问转发）</li></ul><button class="button light plan-button" type="button" data-package="标准档">选择标准档</button></article>
-          <article class="plan" data-plan="高级档"><h3>高级档</h3><strong class="price">¥8,000<small> / 户型</small></strong><p class="cycle">交付周期 <b>24 小时（加急优先排产）</b> · 含 <b>3 次</b>修改</p><ul><li>包含标准档全部内容</li><li>效果图升级至 10 张、漫游视频 2 条</li><li>风格化软装搭配方案</li><li>户型卖点解析图</li></ul><button class="button outline plan-button" type="button" data-package="高级档">选择高级档</button></article>
+          <article class="plan" data-plan="基础档">
+            <h3>基础档</h3><p class="price">¥3,000 <small>/ 户型</small></p><p class="cycle">72 小时 · 含 1 次修改</p>
+            <ul><li>可编辑 3D 模型源文件</li><li>GLB 轻量化可交互模型</li><li>逐间面积校核表</li></ul>
+            <p class="plan-total">参考总价 <output data-total>¥3,000</output></p>
+            <a class="btn btn--secondary" href="#order" data-package="基础档">选择基础档 <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="plan featured" data-plan="标准档">
+            <h3>标准档 <small>主推</small></h3><p class="price">¥5,000 <small>/ 户型</small></p><p class="cycle">48 小时 · 含 2 次修改</p>
+            <ul><li>包含基础档全部内容</li><li>高清效果图 6 张</li><li>室内漫游视频 1 条（约 60 秒）</li><li>可分享在线看房链接</li></ul>
+            <p class="plan-total">参考总价 <output data-total>¥5,000</output></p>
+            <a class="btn btn--primary" href="#order" data-package="标准档">选择标准档 <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="plan" data-plan="高级档">
+            <h3>高级档</h3><p class="price">¥8,000 <small>/ 户型</small></p><p class="cycle">24 小时（加急优先排产） · 含 3 次修改</p>
+            <ul><li>包含标准档全部内容</li><li>效果图升至 10 张、漫游视频 2 条</li><li>风格化软装搭配方案</li><li>户型卖点解析图</li></ul>
+            <p class="plan-total">参考总价 <output data-total>¥8,000</output></p>
+            <a class="btn btn--secondary" href="#order" data-package="高级档">选择高级档 <span aria-hidden="true">↗</span></a>
+          </article>
         </div>
-        <div class="fineprint"><p>· 交付源文件版权归客户所有，支持内部留存或后续二次深化。</p><p>· 所有户型图纸严格保密，仅用于本项目建模交付，绝不外泄或挪作他用。</p><p>· “修改次数”适用于尺寸微调、门窗位置、材质与家具替换；涉及原户型图纸变更或结构重做，重新评估工期与费用。</p></div>
+        <ul class="fineprint">
+          <li>交付源文件版权归客户所有，支持内部留存或后续二次深化。</li>
+          <li>所有户型图纸严格保密，仅用于本项目建模交付，绝不外泄或挪作他用。</li>
+          <li>“修改次数”适用于尺寸微调、门窗位置、材质与家具替换；涉及原户型图纸变更或结构重做，重新评估工期与费用。</li>
+        </ul>
       </div>
     </section>
 
-    <section class="section-pad" id="order">
-      <div class="container">
-        <div class="section-heading"><p class="section-index">03 / ORDER</p><h2>提交户型图，获取排期与报价确认</h2><p>选择意向套餐、上传户型图并留下联系方式，顾问将尽快与你沟通细节与正式报价。</p></div>
-        <div class="order-grid"><div>
-          <form class="order-form" data-order-form novalidate>
-            <fieldset><legend>选择套餐</legend><div class="package-options"><label><input type="radio" name="package" value="基础档"/><span><b>基础档</b><strong>¥3,000</strong><small>72 小时 · 含 1 次修改</small></span></label><label><input type="radio" name="package" value="标准档" checked/><span><b>标准档 · 主推</b><strong>¥5,000</strong><small>48 小时 · 含 2 次修改</small></span></label><label><input type="radio" name="package" value="高级档"/><span><b>高级档</b><strong>¥8,000</strong><small>24 小时 · 含 3 次修改</small></span></label></div></fieldset>
-            <div class="form-field"><label for="plan-file">上传户型图</label><label class="upload" data-upload><input id="plan-file" type="file" accept="image/jpeg,image/png,application/pdf"><b>点击或拖拽上传户型图</b><small>支持 JPG/PNG/PDF；若只有纸质图纸，清晰拍照上传即可</small><em data-file-name></em></label></div>
-            <div class="form-field"><label for="customer-name">姓名 / 称呼</label><input id="customer-name" name="name" type="text" placeholder="例如：张总 / 李经理" autocomplete="name" required><span class="field-error" data-name-error></span></div>
-            <div class="form-field"><label for="customer-contact">电话或微信</label><input id="customer-contact" name="contact" type="text" placeholder="填写手机号或微信号，方便确认图纸与报价" autocomplete="tel" required><span class="field-error" data-contact-error></span></div>
-            <div class="form-field"><label for="customer-note">楼盘或备注</label><textarea id="customer-note" name="note" placeholder="填写项目名称、户型数量、期望交付时间或特殊需求（选填）"></textarea></div>
-            <button class="button accent submit" type="submit">立即提交需求</button><p class="form-note">提交即表示同意工作人员与你联系核对需求；户型图全程保密，不外泄、不外用。</p>
-          </form>
-          <div class="success-box" data-success hidden><div class="success-icon">✓</div><h3>需求已提交，我们会尽快联系你</h3><p>我们已收到你的套餐选择与户型信息。请留意电话或微信消息，核对图纸无误后即可安排制作。</p><dl data-summary></dl><button class="button outline" type="button" data-again>提交其他户型</button></div>
-        </div><aside class="faq"><h3>合作前常见说明</h3><ol><li><b>先核对，再制作</b>收到图纸后先确认方案、报价与周期，经你确认后才启动建模。</li><li><b>周期按确认起算</b>基础档 72 小时、标准档 48 小时、高级档 24 小时，确认需求后开始计时。</li><li><b>源文件完整交付</b>模型源文件归客户所有，方便团队归档或后续调整。</li><li><b>严守项目保密</b>户型图与项目资料严格保密，不外泄、不外用。</li><li><b>多户型批量合作</b>同一楼盘有多个户型一起做，建议先统一发图，由我们核算整体周期与报价。</li></ol></aside></div>
+    <section id="order" class="order-section" aria-labelledby="order-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="order-title">提交户型图，获取排期与报价确认</h2>
+          <p>选择意向套餐、上传户型图并留下联系方式，顾问将尽快与你沟通细节与正式报价。</p>
+        </div>
+        <div class="order-grid">
+          <div>
+            <form data-order-form action="/api/leads" method="post" enctype="multipart/form-data" novalidate>
+              <fieldset>
+                <legend>选择套餐</legend>
+                <div class="package-options">
+                  <label><input type="radio" name="package" value="基础档"><span><strong>基础档</strong><small>72 小时 · 含 1 次修改</small></span></label>
+                  <label><input type="radio" name="package" value="标准档" checked><span><strong>标准档 · 主推</strong><small>48 小时 · 含 2 次修改</small></span></label>
+                  <label><input type="radio" name="package" value="高级档"><span><strong>高级档</strong><small>24 小时 · 含 3 次修改</small></span></label>
+                </div>
+              </fieldset>
+              <div class="form-quote">
+                <label for="order-units">户型数量</label>
+                <input id="order-units" data-units name="units" type="number" inputmode="numeric" min="1" max="50" value="1" required>
+                <output data-order-quote aria-live="polite">标准档 · 1 套 · 参考总价 ¥5,000</output>
+              </div>
+              <div class="form-field">
+                <label class="upload" data-upload>
+                  <input id="plan-file" name="planFile" type="file" accept=".jpg,.jpeg,.png,.pdf" aria-describedby="upload-help upload-error">
+                  <span class="upload-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-upload" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line></svg></span>
+                  <strong>点击或拖拽上传户型图</strong>
+                  <small id="upload-help">支持 JPG/PNG/PDF；若只有纸质图纸，清晰拍照上传即可</small>
+                </label>
+                <div class="file-row" data-file-row hidden><span data-file-name></span><button class="tool" type="button" data-remove-file>移除</button></div>
+                <span class="field-error" id="upload-error" role="alert"></span>
+              </div>
+              <div class="form-columns">
+                <div class="form-field"><label for="customer-name">姓名 / 称呼</label><input id="customer-name" name="name" placeholder="例如：张总 / 李经理" autocomplete="name" maxlength="80" required aria-describedby="name-error"><span id="name-error" class="field-error" role="alert"></span></div>
+                <div class="form-field"><label for="customer-contact">电话或微信</label><input id="customer-contact" name="contact" placeholder="填写手机号或微信号，方便确认图纸与报价" maxlength="100" required aria-describedby="contact-error"><span id="contact-error" class="field-error" role="alert"></span></div>
+              </div>
+              <div class="form-field"><label for="customer-note">楼盘或备注</label><textarea id="customer-note" name="note" placeholder="填写项目名称、户型数量、期望交付时间或特殊需求（选填）" maxlength="1000"></textarea></div>
+              <p class="field-error" data-submit-error role="alert"></p>
+              <button class="btn btn--primary submit" type="submit">立即提交需求</button>
+              <p class="form-note">提交即表示同意工作人员与你联系核对需求；户型图全程保密，不外泄、不外用。</p>
+            </form>
+            <div class="success-box" data-success tabindex="-1" hidden>
+              <h3>需求已提交，我们会尽快联系你</h3>
+              <p>我们已收到你的套餐选择与户型信息。请留意电话或微信消息，核对图纸无误后即可安排制作。</p>
+              <dl data-summary></dl>
+              <button class="btn btn--secondary" type="button" data-again>提交其他户型</button>
+            </div>
+          </div>
+          <aside class="faq">
+            <h3>合作前常见说明</h3>
+            <details open><summary>先核对，再制作</summary><p>收到图纸后先确认方案、报价与周期，经你确认后才启动建模。</p></details>
+            <details><summary>周期按确认起算</summary><p>基础档 72 小时、标准档 48 小时、高级档 24 小时，确认需求后开始计时。</p></details>
+            <details><summary>源文件完整交付</summary><p>模型源文件归客户所有，方便团队归档或后续调整。</p></details>
+            <details><summary>严守项目保密</summary><p>户型图与项目资料严格保密，不外泄、不外用。</p></details>
+            <details><summary>多户型批量合作</summary><p>同一楼盘有多个户型一起做，建议先统一发图，由我们核算整体周期与报价。</p></details>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <section class="section-pad process-section" id="process"><div class="container"><div class="section-heading"><p class="section-index">04 / PROCESS</p><h2>四步完成从户型图到 3D 交付</h2><p>线上沟通即可推进，减少反复对齐成本，快速拿结果。</p></div><div class="steps"><article><b>1</b><h3>提交户型图</h3><p>通过表单上传或在微信直接发送户型图，支持图片、PDF 及清晰实拍图。</p></article><article><b>2</b><h3>确认方案与报价</h3><p>核对图纸与户型数量后，确认对应套餐、总价及交付时间，确认后开工。</p></article><article><b>3</b><h3>AI 建模与出图</h3><p>按周期完成 3D 建模（标准档起含效果图与漫游），提供模型文件或在线看房链接供预览。</p></article><article><b>4</b><h3>在线验收与修改</h3><p>在线审阅空间与细节，在套餐修改次数内按需调整，确认无误后完成交付。</p></article></div></div></section>
+    <section id="process" class="process-section" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-heading"><h2 id="process-title">四步完成从户型图到 3D 交付</h2><p>线上沟通即可推进，减少反复对齐成本，快速拿结果。</p></div>
+        <ol class="steps">
+          <li><span>01</span><h3>提交户型图</h3><p>通过表单上传或在微信直接发送户型图，支持图片、PDF 及清晰实拍图。</p></li>
+          <li><span>02</span><h3>确认方案与报价</h3><p>核对图纸与户型数量后，确认对应套餐、总价及交付时间，确认后开工。</p></li>
+          <li><span>03</span><h3>AI 建模与出图</h3><p>按周期完成 3D 建模（标准档起含效果图与漫游），提供模型文件或在线看房链接供预览。</p></li>
+          <li><span>04</span><h3>在线验收与修改</h3><p>在线审阅空间与细节，在套餐修改次数内按需调整，确认无误后完成交付。</p></li>
+        </ol>
+        <a class="btn btn--primary" href="#order">免费评估并下单 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
   </main>
 
-  <footer><div class="container footer-grid"><div><div class="footer-brand">即筑</div><p>面向房地产开发商与营销服务商的高效 3D 户型建模服务：户型图进来，可交互 3D 模型出去。</p><p>重点服务新疆本地房产项目，支持全国及异地项目全流程线上远程交付。</p></div><div class="wechat-placeholder"><div class="placeholder-box">企业微信二维码<br>待补充</div><b>添加微信一对一沟通</b><span>补充企业微信号与二维码图片后，客户可直接扫码发户型图咨询（微信号与二维码尚未提供，先做占位）</span></div></div><div class="container footer-base">即筑 · 房产 3D 户型建模　｜　基础档 ¥3,000 / 标准档 ¥5,000 / 高级档 ¥8,000（按户型计价）　｜　最快 24 小时交付</div></footer>
-  <div class="mobile-cta"><span><b>即筑</b>　¥3,000 / 户型起</span><a href="#order">免费评估</a></div>
-  <script type="importmap">
-    {"imports":{"three":"./public/vendor/three/three.module.js"}}
-  </script>
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><a class="brand" href="#top">即筑</a><p>面向房地产开发商与营销服务商的高效 3D 户型建模服务：户型图进来，可交互 3D 模型出去。</p><p>重点服务新疆本地房产项目，支持全国及异地项目全流程线上远程交付。</p></div>
+        <div><h2>添加微信一对一沟通</h2><p>补充企业微信号与二维码图片后，客户可直接扫码发户型图咨询</p></div>
+      </div>
+      <p class="footer-base">即筑 · 房产 3D 户型建模｜基础档 ¥3,000 / 标准档 ¥5,000 / 高级档 ¥8,000（按户型计价）｜最快 24 小时交付</p>
+    </div>
+  </footer>
+  <script type="module" src="public/assets/motion.js"></script>
+  <script type="module" src="public/assets/moments/moments.js"></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

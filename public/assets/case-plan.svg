@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="620" viewBox="0 0 560 620"><title>案例 01 · 户型示意</title><g stroke="#708376" stroke-width="2"><polygon points="58,52 206,52 206,104 206,196 134,196 58,196" fill="#f8f6e9"/><text x="144.66666666666669" y="132.66666666666666">北次卧</text>
+<polygon points="134,196 206,196 206,352 134,352 134,272" fill="#f8f6e9"/><text x="170" y="276">走廊</text>
+<polygon points="58,352 134,352 206,352 206,516 206,532 58,532" fill="#f8f6e9"/><text x="144.66666666666669" y="439.33333333333337">主卧</text>
+<polygon points="58,196 134,196 134,272 58,272" fill="#dbe1dc"/><text x="96" y="234">公卫</text>
+<polygon points="378,384 446,384 502,384 502,516 378,516" fill="#f8f6e9"/><text x="441.2" y="436.80000000000007">南次卧</text>
+<polygon points="58,272 134,272 134,352 58,352" fill="#dbe1dc"/><text x="96" y="312">主卫</text>
+<polygon points="206,104 352,104 352,180 352,276 378,276 378,352 206,352 206,196" fill="#f8f6e9"/><text x="278" y="240">餐厅</text>
+<polygon points="352,52 446,52 446,180 352,180 352,104" fill="#f8f6e9"/><text x="389.59999999999997" y="113.6">厨房</text>
+<polygon points="378,276 446,276 446,384 378,384 378,352" fill="#f8f6e9"/><text x="405.2" y="334.40000000000003">玄关</text>
+<polygon points="206,352 378,352 378,384 378,516 206,516" fill="#f8f6e9"/><text x="290" y="432">客厅</text>
+<polygon points="206,52 352,52 352,104 206,104" fill="#dce4dc"/><text x="279" y="78">北平台</text>
+<polygon points="206,516 378,516 502,516 502,562.70270272 206,562.70270272 206,532" fill="#dce4dc"/><text x="333.3333333333333" y="534.23423424">南平台</text></g><style>text{fill:#23342b;stroke:none;font:17px sans-serif;text-anchor:middle;dominant-baseline:middle}</style></svg>
